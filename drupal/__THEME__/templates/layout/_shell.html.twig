@@ -1,0 +1,38 @@
+{#
+/**
+ * @file
+ * Coque commune à toutes les pages : lien d'évitement, en-tête, bandeau,
+ * contenu et pied de page.
+ *
+ * Variables (__THEME___preprocess_page, ou l'aperçu statique) :
+ * - site_profil : public, connecte, ...
+ * - site_nav, site_nav_active : menu du profil et entrée active.
+ * - site_urls, site_footer, site_name.
+ * Un gabarit enfant peut poser site_titre et site_nav_active.
+ */
+#}
+{{ attach_library('__THEME__/menu') }}
+<a class="lien-evitement" href="#contenu">{{ 'Aller au contenu'|t }}</a>
+<div class="page page--{{ site_profil|default('public') }}">
+  {% block header %}
+    {% embed '__THEME__:site-header' with {
+      home_url: site_urls.accueil|default('#'),
+      logo: directory ~ '/images/logo.svg',
+      site_name: site_name,
+      nav: site_nav,
+      active: site_nav_active|default(''),
+    } only %}
+      {% block actions %}{% endblock %}
+    {% endembed %}
+  {% endblock %}
+
+  {% block hero %}{{ page.hero }}{% endblock %}
+
+  <main id="contenu" class="{% block main_class %}page-contenu{% endblock %}" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block footer %}
+    {{ include('__THEME__:site-footer', { footer: site_footer }, with_context = false) }}
+  {% endblock %}
+</div>

@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * En-tête : logo, navigation, actions. Sur téléphone, la navigation se replie
+ * derrière un bouton (collapse Bootstrap).
+ */
+#}
+<header{{ attributes.addClass('site-header') }}>
+  <div class="conteneur site-header__ligne">
+    <a class="site-header__logo" href="{{ home_url|default('#') }}">
+      <img src="{{ logo }}" alt="{{ site_name }}" width="140" height="32">
+    </a>
+    {% if nav %}
+      <button class="site-header__bascule btn d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#navigation-principale" aria-controls="navigation-principale" aria-expanded="false">{{ 'Menu'|t }}</button>
+      <nav id="navigation-principale" class="site-header__nav collapse d-md-flex" aria-label="{{ 'Navigation principale'|t }}">
+        <ul>
+          {% for item in nav %}
+            <li><a href="{{ item.url }}"{{ item.cle == active ? ' aria-current="page"' }}>{{ item.titre|t }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+    {% set contenu_actions %}{% block actions %}{% endblock %}{% endset %}
+    {% if contenu_actions|trim %}
+      <div class="site-header__actions">{{ contenu_actions }}</div>
+    {% endif %}
+  </div>
+</header>

@@ -1,0 +1,20 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Carte
+status: stable
+description: 'Modèle de composant : une carte de contenu. Les variantes Figma deviennent des props (variant), les instances imbriquées des slots.'
+props:
+  type: object
+  properties:
+    titre:
+      type: string
+    texte:
+      type: string
+    url:
+      type: string
+    variant:
+      type: string
+      title: Variante (correspond aux variantes du composant Figma)
+      enum: [standard, mise-en-avant]
+slots:
+  pied:
+    title: Pied de carte

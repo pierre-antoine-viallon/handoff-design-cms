@@ -1,0 +1,15 @@
+{#
+/**
+ * @file
+ * Page d'accueil : le contenu occupe toute la largeur (bandeaux pleine page),
+ * chaque section gère son propre conteneur.
+ */
+#}
+{% extends '@__THEME__/layout/_shell.html.twig' %}
+
+{% block main_class %}page-contenu page-contenu--accueil{% endblock %}
+
+{% block content %}
+  {{ page.highlighted }}
+  {{ page.content }}
+{% endblock %}

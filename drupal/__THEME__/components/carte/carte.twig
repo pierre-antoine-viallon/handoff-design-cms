@@ -1,0 +1,14 @@
+{#
+/**
+ * @file
+ * Carte de contenu (modèle de composant SDC).
+ */
+#}
+{% set contenu_pied %}{% block pied %}{% endblock %}{% endset %}
+<article{{ attributes.addClass('carte', 'carte--' ~ variant|default('standard')) }}>
+  <h3 class="carte__titre">
+    {% if url %}<a href="{{ url }}">{{ titre }}</a>{% else %}{{ titre }}{% endif %}
+  </h3>
+  {% if texte %}<p class="carte__texte">{{ texte }}</p>{% endif %}
+  {% if contenu_pied|trim %}<div class="carte__pied">{{ contenu_pied }}</div>{% endif %}
+</article>

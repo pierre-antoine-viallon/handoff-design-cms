@@ -1,0 +1,61 @@
+// Bootstrap 5.3 aux couleurs de la charte, compilé dans css/bootstrap.css
+// par `npm run build:drupal`. Seul fichier du thème à compiler : le reste du
+// CSS (base, composants, pages) est écrit à la main et lisible tel quel.
+//
+// Les valeurs viennent des variables de la maquette (get_variable_defs côté
+// Figma, styles calculés côté Claude Design). Ne jamais inventer une valeur
+// absente de la maquette : la laisser en commentaire « à confirmer ».
+
+// Couleurs de la charte (à remplacer par celles de la maquette)
+$couleur-principale: #1B1F2A;
+$couleur-secondaire: #1D5FD1;
+$couleur-accent: #F2B705;
+$couleur-succes: #1E7B45;
+$couleur-erreur: #B42318;
+$couleur-focus: #1D5FD1;
+
+$primary: $couleur-principale;
+$secondary: $couleur-secondaire;
+$success: $couleur-succes;
+$warning: $couleur-accent;
+$danger: $couleur-erreur;
+$light: #F6F7F9;
+$dark: #1B1F2A;
+
+$body-color: #1B1F2A;
+$body-bg: #FFFFFF;
+$body-secondary-color: #5A6275;
+$border-color: #E3E6EC;
+
+// Typographie (polices hébergées dans fonts/, déclarées dans _fonts.scss)
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-size-base: 1rem;
+$line-height-base: 1.5;
+$headings-font-weight: 700;
+$headings-margin-bottom: 0;
+
+// Formes
+$border-radius: .5rem;
+$border-radius-lg: .75rem;
+$border-radius-pill: 999px;
+
+// Boutons : 44 px de haut minimum (cible tactile)
+$btn-padding-y: .625rem;
+$btn-padding-x: 1.25rem;
+$btn-font-weight: 600;
+$btn-focus-box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 5px $couleur-focus;
+
+// Champs : bordure contrastée (au moins 3:1), focus visible
+$input-border-color: #6B7280;
+$input-focus-border-color: $couleur-focus;
+
+@import "fonts";
+@import "bootstrap/scss/bootstrap";
+
+// Couleurs de la charte exposées aux autres feuilles du thème.
+:root {
+  --__PREFIX__-principale: #{$couleur-principale};
+  --__PREFIX__-secondaire: #{$couleur-secondaire};
+  --__PREFIX__-accent: #{$couleur-accent};
+  --__PREFIX__-focus: #{$couleur-focus};
+}

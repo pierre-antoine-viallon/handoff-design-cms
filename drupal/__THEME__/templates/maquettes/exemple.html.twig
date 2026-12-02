@@ -1,0 +1,39 @@
+{#
+/**
+ * @file
+ * Maquette « Écran d'exemple » (public).
+ *
+ * Source : frame Figma <nom de la frame> (ordinateur 1440, téléphone 390).
+ * Intégration Drupal prévue : <type de contenu, vue ou formulaire> ; les
+ * données ci-dessous sont des données de démonstration.
+ *
+ * À dupliquer pour chaque écran : même nom que dans handoff.config.json.
+ */
+#}
+{% extends '@__THEME__/layout/_shell.html.twig' %}
+
+{% set site_profil = 'public' %}
+{% set site_titre = "Écran d'exemple" %}
+{% set site_nav_active = 'exemple' %}
+
+{% set cartes = [
+  { titre: 'Première carte', texte: 'Texte de démonstration, à remplacer par le contenu de la maquette.', url: '#', variant: 'standard' },
+  { titre: 'Deuxième carte', texte: 'Une variante Figma devient une prop du composant.', url: '#', variant: 'mise-en-avant' },
+  { titre: 'Troisième carte', texte: 'Les instances suivantes ne sont comparées qu’à la première.', url: '#', variant: 'standard' },
+] %}
+
+{% block content %}
+  <div class="conteneur d-flex flex-column gap-4">
+    <h1>{{ "Écran d'exemple"|t }}</h1>
+    <p class="lead mb-0">{{ 'Ce gabarit montre la structure attendue : données en tête, composants SDC, une seule page qui s’adapte.'|t }}</p>
+    <div class="row g-3">
+      {% for carte in cartes %}
+        <div class="col-12 col-md-4 d-flex">
+          {% embed '__THEME__:carte' with carte only %}
+            {% block pied %}<a class="btn btn-secondary" href="{{ url }}">{{ 'Découvrir'|t }}<span class="visually-hidden"> {{ titre }}</span></a>{% endblock %}
+          {% endembed %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,25 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: En-tête
+status: stable
+description: 'En-tête du site : logo, navigation principale (menu repliable sur téléphone), zone d''actions.'
+props:
+  type: object
+  properties:
+    home_url:
+      type: string
+    logo:
+      type: string
+    site_name:
+      type: string
+    nav:
+      type: array
+      title: Entrées de navigation (cle, titre, url)
+      items:
+        type: object
+    active:
+      type: string
+      title: Clé de l'entrée active
+slots:
+  actions:
+    title: Actions
+    description: 'Boutons à droite de la navigation (connexion, appel à l''action).'

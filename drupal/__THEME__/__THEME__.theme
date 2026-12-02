@@ -1,0 +1,133 @@
+<?php
+
+/**
+ * @file
+ * Fonctions de thème de __LABEL__.
+ *
+ * Les fonctions ___THEME___*() qui décrivent les données (adresses,
+ * navigation, pied de page) n'appellent pas Drupal : l'aperçu statique
+ * (tools/drupal/apercu.php) les réutilise telles quelles.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_preprocess_HOOK() for html.html.twig.
+ */
+function __THEME___preprocess_html(array &$variables): void {
+  $variables['attributes']['class'][] = 'profil--' . ___THEME___profil();
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for page.html.twig.
+ *
+ * Variables communes aux gabarits de templates/layout.
+ */
+function __THEME___preprocess_page(array &$variables): void {
+  $profil = ___THEME___profil();
+  $urls = ___THEME___urls();
+
+  $variables['site_profil'] = $profil;
+  $variables['site_urls'] = $urls;
+  $variables['site_nav'] = ___THEME___navigation($profil, $urls);
+  $variables['site_nav_active'] = ___THEME___nav_active($profil, $urls);
+  $variables['site_footer'] = ___THEME___footer();
+  $variables['site_name'] = \Drupal::config('system.site')->get('name') ?: '__SITE__';
+
+  $bibliotheques = \Drupal::service('library.discovery')->getLibrariesByExtension('__THEME__');
+  if (isset($bibliotheques['page-' . $profil])) {
+    $variables['#attached']['library'][] = '__THEME__/page-' . $profil;
+  }
+  $variables['#cache']['contexts'][] = 'user.roles';
+  $variables['#cache']['contexts'][] = 'url.path';
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for page templates.
+ *
+ * Ajoute page--<profil> en tête : les suggestions plus précises
+ * (page--front, page--user--login) restent prioritaires.
+ */
+function __THEME___theme_suggestions_page_alter(array &$suggestions, array $variables): void {
+  array_unshift($suggestions, 'page__' . ___THEME___profil());
+}
+
+/**
+ * Profil de l'utilisateur courant : « public » pour un visiteur anonyme.
+ *
+ * Associer ici les noms machine des rôles du site à un profil, si les
+ * espaces connectés ont des gabarits différents.
+ */
+function ___THEME___profil(): string {
+  $user = \Drupal::currentUser();
+  if ($user->isAnonymous()) {
+    return 'public';
+  }
+  foreach (['administrator' => 'connecte'] as $role => $profil) {
+    if (in_array($role, $user->getRoles(), TRUE)) {
+      return $profil;
+    }
+  }
+  return 'connecte';
+}
+
+/**
+ * Adresses des écrans.
+ *
+ * Provisoires : à remplacer par les routes réelles (Url::fromRoute()).
+ * Les clés reprennent le nom des gabarits de templates/maquettes, avec des
+ * soulignés à la place des tirets : l'aperçu relie ainsi les écrans entre eux.
+ */
+function ___THEME___urls(): array {
+  return [
+    'accueil' => '/',
+    'exemple' => '/exemple',
+    'contact' => '/contact',
+    'mentions' => '/mentions-legales',
+  ];
+}
+
+/**
+ * Navigation principale par profil.
+ */
+function ___THEME___navigation(string $profil, array $urls): array {
+  $menus = [
+    'public' => [
+      ['cle' => 'exemple', 'titre' => 'Exemple', 'url' => $urls['exemple']],
+      ['cle' => 'contact', 'titre' => 'Contact', 'url' => $urls['contact']],
+    ],
+  ];
+  return $menus[$profil] ?? $menus['public'];
+}
+
+/**
+ * Entrée de navigation active, déduite du chemin courant.
+ */
+function ___THEME___nav_active(string $profil, array $urls): string {
+  $chemin = \Drupal::service('path.current')->getPath();
+  $actif = '';
+  $longueur = 0;
+  foreach (___THEME___navigation($profil, $urls) as $item) {
+    $url = strtok($item['url'], '#');
+    if ($url !== '/' && str_starts_with($chemin, $url) && strlen($url) > $longueur) {
+      $actif = $item['cle'];
+      $longueur = strlen($url);
+    }
+  }
+  return $actif;
+}
+
+/**
+ * Coordonnées affichées dans le pied de page.
+ */
+function ___THEME___footer(): array {
+  return [
+    'nom' => '__SITE__',
+    'adresse' => '',
+    'telephone' => '',
+    'courriel' => '',
+    'liens' => [
+      ['label' => 'Mentions légales', 'url' => ___THEME___urls()['mentions']],
+    ],
+  ];
+}

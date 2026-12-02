@@ -1,0 +1,34 @@
+/* Sommaire de l'aperçu (pas utilisé par le thème). Présentation neutre,
+   commune à tous les projets du modèle. */
+.sommaire { min-height: 100vh; margin: 0; background: #F6F7F9; color: #1B1F2A; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }
+.sommaire__conteneur { max-width: 1344px; margin: 0 auto; padding-inline: 32px; }
+.sommaire__bandeau { background: #1B1F2A; color: #FFFFFF; }
+.sommaire__bandeau-contenu { padding-block: 48px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.sommaire__presentation { display: flex; flex-direction: column; gap: 8px; }
+.sommaire__surtitre { font-size: 15px; font-weight: 600; color: #C9D2E3; }
+.sommaire h1 { margin: 0; font-size: 40px; font-weight: 800; color: #FFFFFF; }
+.sommaire__presentation p { margin: 0; max-width: 720px; color: #C9D2E3; }
+.sommaire__chiffres { margin: 0; display: flex; gap: 32px; }
+.sommaire__chiffres dt { font-size: 14px; font-weight: 400; color: #C9D2E3; }
+.sommaire__chiffres dd { margin: 0; font-size: 34px; font-weight: 700; }
+.sommaire__corps { padding-block: 40px 64px; display: flex; flex-direction: column; gap: 36px; }
+.sommaire__rubrique { display: flex; flex-direction: column; gap: 14px; }
+.sommaire__tete { display: flex; align-items: center; gap: 12px; }
+.sommaire__barre { flex: 0 0 8px; height: 40px; border-radius: 4px; }
+.sommaire__intitule h2 { margin: 0; font-size: 20px; font-weight: 700; }
+.sommaire__intitule h2 span { font-weight: 400; color: #5A6275; }
+.sommaire__intitule p { margin: 0; font-size: 15px; color: #5A6275; }
+.sommaire__liste { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 10px; }
+.sommaire__liste li { display: flex; }
+.sommaire__liste a { flex: 1; display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: #FFFFFF; border: 1px solid #E3E6EC; border-radius: 12px; color: #1B1F2A; text-decoration: none; }
+.sommaire__liste a:hover { border-color: #1B1F2A; }
+.sommaire__liste a:focus-visible { outline: 3px solid #1D5FD1; outline-offset: 2px; box-shadow: 0 0 0 5px #FFFFFF; }
+.sommaire__texte { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.sommaire__texte strong { line-height: 1.3; }
+.sommaire__texte span { font-size: 13px; color: #5A6275; overflow-wrap: anywhere; }
+.sommaire__fleche { flex: 0 0 18px; }
+.sommaire__note { margin: 0; font-size: 14px; color: #5A6275; }
+@media (max-width: 600px) {
+  .sommaire__conteneur { padding-inline: 16px; }
+  .sommaire h1 { font-size: 30px; }
+}

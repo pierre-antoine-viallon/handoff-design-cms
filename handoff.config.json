@@ -1,0 +1,30 @@
+{
+  "projet": {
+    "nom": "Nom du projet",
+    "client": "Nom du client",
+    "description": "Une phrase sur le site, affichée en tête du sommaire de l'aperçu."
+  },
+  "cible": "drupal",
+  "theme": {
+    "machine": "mon_theme",
+    "label": "Mon thème",
+    "prefixe": "mt",
+    "site": "Nom affiché du site"
+  },
+  "source": {
+    "type": "figma",
+    "figma": "https://www.figma.com/design/<fileKey>/<nom>",
+    "reference": ""
+  },
+  "largeurs": [390, 1440],
+  "rubriques": [
+    {
+      "titre": "Pages publiques",
+      "texte": "Écrans visibles sans connexion.",
+      "couleur": "#0A5687",
+      "ecrans": [
+        { "nom": "exemple", "titre": "Écran d'exemple", "figma": { "390": "", "1440": "" } }
+      ]
+    }
+  ]
+}

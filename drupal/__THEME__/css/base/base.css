@@ -1,0 +1,60 @@
+/*
+ * Base : focus, lien d'évitement, conteneur de page.
+ * Les couleurs viennent de css/bootstrap.css (variables --bs-* et --__PREFIX__-*).
+ */
+
+:root {
+  --__PREFIX__-gouttiere: 16px;
+  --__PREFIX__-largeur: 1280px;
+}
+@media (min-width: 768px) {
+  :root { --__PREFIX__-gouttiere: 32px; }
+}
+
+/* Les classes d-flex de Bootstrap ne doivent pas réafficher un élément masqué. */
+[hidden] { display: none !important; }
+
+/* Focus clavier : anneau prioritaire sur tous les éléments focalisables.
+   Bootstrap met outline: 0 sur .btn:focus-visible et compte sur
+   --bs-btn-focus-box-shadow, vide pour les variantes maison : cette règle
+   s'applique partout. Ne pas l'affaiblir ; un nouveau conteneur sombre
+   s'ajoute à la règle suivante. */
+:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.form-check-input:focus-visible {
+  outline: 3px solid var(--__PREFIX__-focus) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 5px #FFFFFF !important;
+}
+/* Sur fond sombre, le contour passe en blanc. */
+:is(.fond-sombre, .site-footer) :is(a, button):focus-visible {
+  outline-color: #FFFFFF !important;
+  box-shadow: 0 0 0 5px var(--__PREFIX__-focus) !important;
+}
+
+/* Lien d'évitement. */
+.lien-evitement {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 1100;
+  padding: 10px 16px;
+  border-radius: var(--bs-border-radius);
+  background: var(--__PREFIX__-principale);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+.lien-evitement:focus { top: 12px; color: #FFFFFF; }
+
+/* Conteneur de page. */
+.conteneur {
+  width: 100%;
+  max-width: calc(var(--__PREFIX__-largeur) + 2 * var(--__PREFIX__-gouttiere));
+  margin-inline: auto;
+  padding-inline: var(--__PREFIX__-gouttiere);
+}
+
+/* Zones à défilement : le contour de focus ne doit pas être rogné. */
+.defilement { overflow: auto; scroll-padding: 8px; padding: 4px; }

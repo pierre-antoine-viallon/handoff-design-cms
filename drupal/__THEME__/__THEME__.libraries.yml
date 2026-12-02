@@ -1,0 +1,36 @@
+# Socle chargé sur toutes les pages : Bootstrap aux couleurs de la charte,
+# puis les styles communs du thème. Les composants (dossier components/)
+# chargent leurs propres CSS et JS.
+global:
+  version: 1.0
+  css:
+    base:
+      css/bootstrap.css: {}
+      css/base/base.css: {}
+    layout:
+      css/layout/shell.css: {}
+  dependencies:
+    - __THEME__/bootstrap
+
+# JavaScript de Bootstrap (menus repliables, fenêtres, feuilles basses).
+# Bootstrap 5.3.3, licence MIT.
+bootstrap:
+  version: 5.3.3
+  js:
+    js/vendor/bootstrap.bundle.min.js: { minified: true }
+
+# CSS par profil, attachée par __THEME___preprocess_page() quand le fichier
+# existe. Dupliquer ce bloc pour chaque profil (page-connecte, ...).
+page-public:
+  css:
+    theme:
+      css/pages/public.css: {}
+
+# Modèle de comportement JS : un fichier par comportement, Drupal.behaviors
+# et once, sans autre dépendance.
+menu:
+  js:
+    js/menu.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

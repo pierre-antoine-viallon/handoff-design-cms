@@ -1,0 +1,4 @@
+/* Coque commune : colonne pleine hauteur, pied de page en bas. */
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+.page-contenu { flex: 1; padding-block: 32px 48px; }
+.page-contenu:focus { outline: none; }

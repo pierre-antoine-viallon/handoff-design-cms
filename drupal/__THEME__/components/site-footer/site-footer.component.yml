@@ -1,0 +1,10 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Pied de page
+status: stable
+description: 'Pied de page : nom et coordonnées, liens légaux.'
+props:
+  type: object
+  properties:
+    footer:
+      type: object
+      title: Coordonnées (nom, adresse, telephone, courriel, liens)

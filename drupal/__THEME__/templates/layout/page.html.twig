@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Gabarit de page par défaut. __THEME___theme_suggestions_page_alter() ajoute
+ * une suggestion par profil (page--public, page--connecte) : créer ces
+ * gabarits quand les espaces diffèrent.
+ */
+#}
+{% extends '@__THEME__/layout/_shell.html.twig' %}
+
+{% block content %}
+  <div class="conteneur">
+    {{ page.highlighted }}
+    {{ page.content }}
+  </div>
+{% endblock %}

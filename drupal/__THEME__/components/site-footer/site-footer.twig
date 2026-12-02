@@ -1,0 +1,23 @@
+{#
+/**
+ * @file
+ * Pied de page.
+ */
+#}
+<footer{{ attributes.addClass('site-footer', 'fond-sombre') }}>
+  <div class="conteneur site-footer__ligne">
+    <div class="site-footer__coordonnees">
+      <p class="site-footer__nom">{{ footer.nom }}</p>
+      {% if footer.adresse %}<p>{{ footer.adresse }}</p>{% endif %}
+      {% if footer.telephone %}<p><a href="tel:{{ footer.telephone|replace({' ': ''}) }}">{{ footer.telephone }}</a></p>{% endif %}
+      {% if footer.courriel %}<p><a href="mailto:{{ footer.courriel }}">{{ footer.courriel }}</a></p>{% endif %}
+    </div>
+    {% if footer.liens %}
+      <ul class="site-footer__liens">
+        {% for lien in footer.liens %}
+          <li><a href="{{ lien.url }}">{{ lien.label|t }}</a></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</footer>

@@ -1,0 +1,8 @@
+node_modules/
+# Rendus de contrôle (générés), sauf les captures et relevés Figma de référence
+shots/*
+!shots/figma/
+shots/figma/*
+!shots/figma/.gitkeep
+!shots/figma/*.png
+!shots/figma/*.json

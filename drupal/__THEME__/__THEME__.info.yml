@@ -1,0 +1,18 @@
+name: '__LABEL__'
+type: theme
+description: 'Thème __LABEL__ issu du modèle handoff-design-cms : Bootstrap 5.3, composants SDC, une page responsive par écran.'
+package: '__LABEL__'
+core_version_requirement: ^11
+base theme: false
+
+libraries:
+  - __THEME__/global
+
+regions:
+  header: 'En-tête'
+  hero: 'Bandeau de titre'
+  highlighted: 'Messages'
+  content: 'Contenu'
+  footer: 'Pied de page'
+
+logo: images/logo.svg
