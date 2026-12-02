@@ -42,6 +42,15 @@ function cadrer(img, w, h) {
     const p = await b.newPage({ viewport: { width: figma.width, height: c.largeur < 600 ? 844 : 900 }, deviceScaleFactor: 1 });
     await p.goto(cfg.base + 'drupal/apercu/' + c.nom + '.html', { waitUntil: 'networkidle' });
     await p.evaluate(() => document.fonts && document.fonts.ready);
+    // Images en loading="lazy" : parcourir la page pour les charger avant la capture.
+    await p.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += innerHeight / 2) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
+      await Promise.race([
+        Promise.all([...document.images].map((i) => i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))),
+        new Promise((r) => setTimeout(r, 5000)),
+      ]);
+      scrollTo(0, 0);
+    });
     await p.waitForTimeout(250);
     const theme = PNG.sync.read(await p.screenshot({ fullPage: true }));
     await p.close();

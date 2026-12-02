@@ -7,7 +7,8 @@
   Drupal.behaviors.__THEME__Menu = {
     attach(context) {
       once('menu-courant', '.site-header__nav a', context).forEach((lien) => {
-        if (!lien.hasAttribute('aria-current') && lien.pathname === window.location.pathname) {
+        const href = lien.getAttribute('href') || '';
+        if (!href.startsWith('#') && !lien.hasAttribute('aria-current') && lien.pathname === window.location.pathname) {
           lien.setAttribute('aria-current', 'page');
         }
       });
