@@ -13,7 +13,7 @@
 #}
 {{ attach_library('__THEME__/menu') }}
 <a class="lien-evitement" href="#contenu">{{ 'Aller au contenu'|t }}</a>
-<div class="page page--{{ site_profil|default('public') }}">
+<div class="page page--{{ site_profil|default('public') }}" data-bs-theme="clair">
   {% block header %}
     {% embed '__THEME__:site-header' with {
       home_url: site_urls.accueil|default('#'),

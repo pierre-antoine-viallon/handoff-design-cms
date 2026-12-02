@@ -12,12 +12,30 @@ if (!fs.existsSync(THEME)) {
   process.exit(1);
 }
 
-// 1. Bootstrap aux couleurs de la charte (seul fichier compilé du thème).
-const r = sass.compile(path.join(THEME, 'scss/bootstrap.scss'), {
-  style: 'expanded', quietDeps: true, loadPaths: [path.join(cfg.RACINE, 'node_modules')],
-  silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'mixed-decls'],
-});
-fs.writeFileSync(path.join(THEME, 'css/bootstrap.css'), '/* Généré depuis scss/bootstrap.scss par tools/drupal/build.js : ne pas modifier à la main. */\n' + r.css + '\n');
+// 1. Styles : les sources sont toutes en SCSS, le CSS est généré.
+//    scss/bootstrap.scss       -> css/bootstrap.css
+//    scss/<dossier>/<nom>.scss -> css/<dossier>/<nom>.css
+//    components/<c>/<c>.scss   -> components/<c>/<c>.css
+//    Les fichiers commençant par _ sont des partiels (pas de sortie).
+const ENTETE = "/* Généré depuis le SCSS par tools/drupal/build.js : ne pas modifier à la main. */\n";
+const lister = (d) => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? lister(path.join(d, e.name)) : [path.join(d, e.name)]) : [];
+const sources = [...lister(path.join(THEME, "scss")), ...lister(path.join(THEME, "components"))]
+  .filter((f) => f.endsWith(".scss") && !path.basename(f).startsWith("_"));
+for (const src of sources) {
+  const rel = path.relative(THEME, src);
+  const cible = rel.startsWith("scss" + path.sep)
+    ? path.join(THEME, "css", rel.slice(5).replace(/\.scss$/, ".css"))
+    : src.replace(/\.scss$/, ".css");
+  const r = sass.compile(src, {
+    style: "expanded", quietDeps: true, loadPaths: [path.join(cfg.RACINE, "node_modules"), path.join(THEME, "scss")],
+    silenceDeprecations: ["import", "global-builtin", "color-functions", "mixed-decls"],
+  });
+  fs.mkdirSync(path.dirname(cible), { recursive: true });
+  // @charset doit rester en tête du fichier.
+  const css = r.css.startsWith("@charset") ? r.css.replace(/^(@charset[^;]*;\n)/, "$1" + ENTETE) : ENTETE + r.css;
+  fs.writeFileSync(cible, css + "\n");
+}
+console.log("styles : " + sources.length + " fichier(s) SCSS compilé(s)");
 
 // 2. Pages de l'aperçu, régénérées entièrement sauf si des écrans sont donnés.
 fs.mkdirSync(OUT, { recursive: true });

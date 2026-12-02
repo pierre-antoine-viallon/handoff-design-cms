@@ -1,3 +1,5 @@
+@import "../outils";
+
 /*
  * Base : focus, lien d'évitement, conteneur de page.
  * Les couleurs viennent de css/bootstrap.css (variables --bs-* et --__PREFIX__-*).
@@ -7,7 +9,7 @@
   --__PREFIX__-gouttiere: 16px;
   --__PREFIX__-largeur: 1280px;
 }
-@media (min-width: 768px) {
+@include media-breakpoint-up(md) {
   :root { --__PREFIX__-gouttiere: 32px; }
 }
 
@@ -17,21 +19,16 @@
 /* Focus clavier : anneau prioritaire sur tous les éléments focalisables.
    Bootstrap met outline: 0 sur .btn:focus-visible et compte sur
    --bs-btn-focus-box-shadow, vide pour les variantes maison : cette règle
-   s'applique partout. Ne pas l'affaiblir ; un nouveau conteneur sombre
-   s'ajoute à la règle suivante. */
+   s'applique partout. Couleurs fournies par le thème de la section
+   (--__PREFIX__-focus, --__PREFIX__-anneau). Ne pas l'affaiblir. */
 :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
 .btn:focus-visible,
 .form-control:focus-visible,
 .form-select:focus-visible,
 .form-check-input:focus-visible {
-  outline: 3px solid var(--__PREFIX__-focus) !important;
+  outline: 3px solid var(--__PREFIX__-focus, #{$couleur-focus}) !important;
   outline-offset: 2px !important;
-  box-shadow: 0 0 0 5px #FFFFFF !important;
-}
-/* Sur fond sombre, le contour passe en blanc. */
-:is(.fond-sombre, .site-footer) :is(a, button):focus-visible {
-  outline-color: #FFFFFF !important;
-  box-shadow: 0 0 0 5px var(--__PREFIX__-focus) !important;
+  box-shadow: 0 0 0 5px var(--__PREFIX__-anneau, #{$white}) !important;
 }
 
 /* Lien d'évitement. */
@@ -43,10 +40,10 @@
   padding: 10px 16px;
   border-radius: var(--bs-border-radius);
   background: var(--__PREFIX__-principale);
-  color: #FFFFFF;
+  color: $white;
   font-weight: 600;
 }
-.lien-evitement:focus { top: 12px; color: #FFFFFF; }
+.lien-evitement:focus { top: 12px; color: $white; }
 
 /* Conteneur de page. */
 .conteneur {

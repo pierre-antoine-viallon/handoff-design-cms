@@ -1,61 +1,50 @@
-// Bootstrap 5.3 aux couleurs de la charte, compilé dans css/bootstrap.css
-// par `npm run build:drupal`. Seul fichier du thème à compiler : le reste du
-// CSS (base, composants, pages) est écrit à la main et lisible tel quel.
+// Point d'entrée de Bootstrap 5.3 aux couleurs du projet, compilé dans
+// css/bootstrap.css par `npm run build:drupal`. Palette et réglages :
+// _variables.scss ; ici : Bootstrap, rôles, thèmes de section.
 //
-// Les valeurs viennent des variables de la maquette (get_variable_defs côté
-// Figma, styles calculés côté Claude Design). Ne jamais inventer une valeur
-// absente de la maquette : la laisser en commentaire « à confirmer ».
+// Règle du thème : les sources sont toutes en SCSS (scss/, components/) ;
+// les fichiers CSS sont générés par le build et ne se modifient jamais.
 
-// Couleurs de la charte (à remplacer par celles de la maquette)
-$couleur-principale: #1B1F2A;
-$couleur-secondaire: #1D5FD1;
-$couleur-accent: #F2B705;
-$couleur-succes: #1E7B45;
-$couleur-erreur: #B42318;
-$couleur-focus: #1D5FD1;
-
-$primary: $couleur-principale;
-$secondary: $couleur-secondaire;
-$success: $couleur-succes;
-$warning: $couleur-accent;
-$danger: $couleur-erreur;
-$light: #F6F7F9;
-$dark: #1B1F2A;
-
-$body-color: #1B1F2A;
-$body-bg: #FFFFFF;
-$body-secondary-color: #5A6275;
-$border-color: #E3E6EC;
-
-// Typographie (polices hébergées dans fonts/, déclarées dans _fonts.scss)
-$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", sans-serif;
-$font-size-base: 1rem;
-$line-height-base: 1.5;
-$headings-font-weight: 700;
-$headings-margin-bottom: 0;
-
-// Formes
-$border-radius: .5rem;
-$border-radius-lg: .75rem;
-$border-radius-pill: 999px;
-
-// Boutons : 44 px de haut minimum (cible tactile)
-$btn-padding-y: .625rem;
-$btn-padding-x: 1.25rem;
-$btn-font-weight: 600;
-$btn-focus-box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 5px $couleur-focus;
-
-// Champs : bordure contrastée (au moins 3:1), focus visible
-$input-border-color: #6B7280;
-$input-focus-border-color: $couleur-focus;
-
+@import "variables";
 @import "fonts";
 @import "bootstrap/scss/bootstrap";
 
-// Couleurs de la charte exposées aux autres feuilles du thème.
 :root {
   --__PREFIX__-principale: #{$couleur-principale};
   --__PREFIX__-secondaire: #{$couleur-secondaire};
   --__PREFIX__-accent: #{$couleur-accent};
-  --__PREFIX__-focus: #{$couleur-focus};
 }
+
+// Thèmes de section (modes de couleur Bootstrap 5.3). Chaque section porte
+// data-bs-theme="<nom>" ; les composants, Bootstrap compris, ne lisent que
+// des rôles et prennent seuls les couleurs de leur section. Un mode de
+// variables Figma, ou une ambiance de section de la maquette, donne un thème.
+// Rôles : fond, texte, titre, secondaire, filet, surface (cartes), lien,
+// accent, focus et anneau (anneau clavier, contraste d'au moins 3:1).
+$__PREFIX__-themes: (
+  clair: (schema: light, fond: $white, texte: $body-color, titre: $couleur-principale, secondaire: $body-secondary-color, filet: $border-color, surface: $white, lien: $couleur-secondaire, accent: $couleur-secondaire, focus: $couleur-focus, anneau: $white),
+  sombre: (schema: dark, fond: $couleur-principale, texte: $white, titre: $white, secondaire: tint-color($body-secondary-color, 60%), filet: rgba($white, .2), surface: shade-color($couleur-principale, 20%), lien: $white, accent: $couleur-accent, focus: $couleur-accent, anneau: $couleur-principale),
+);
+
+@each $nom, $t in $__PREFIX__-themes {
+  [data-bs-theme="#{$nom}"] {
+    color-scheme: map-get($t, schema);
+    --bs-body-bg: #{map-get($t, fond)};
+    --bs-body-color: #{map-get($t, texte)};
+    --bs-emphasis-color: #{map-get($t, titre)};
+    --bs-heading-color: #{map-get($t, titre)};
+    --bs-secondary-color: #{map-get($t, secondaire)};
+    --bs-border-color: #{map-get($t, filet)};
+    --bs-link-color: #{map-get($t, lien)};
+    --bs-link-color-rgb: #{to-rgb(map-get($t, lien))};
+    --bs-link-hover-color: #{map-get($t, lien)};
+    --bs-link-hover-color-rgb: #{to-rgb(map-get($t, lien))};
+    --__PREFIX__-surface: #{map-get($t, surface)};
+    --__PREFIX__-theme-accent: #{map-get($t, accent)};
+    --__PREFIX__-focus: #{map-get($t, focus)};
+    --__PREFIX__-anneau: #{map-get($t, anneau)};
+    color: var(--bs-body-color);
+  }
+}
+// Le fond n'est posé que sur les conteneurs de page et de section.
+:where(.page, section, header, footer)[data-bs-theme] { background-color: var(--bs-body-bg); }

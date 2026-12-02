@@ -5,7 +5,7 @@
  * derrière un bouton (collapse Bootstrap).
  */
 #}
-<header{{ attributes.addClass('site-header') }}>
+<header{{ attributes.addClass('site-header').setAttribute('data-bs-theme', 'clair') }}>
   <div class="conteneur site-header__ligne">
     <a class="site-header__logo" href="{{ home_url|default('#') }}">
       <img src="{{ logo }}" alt="{{ site_name }}" width="140" height="32">

@@ -16,9 +16,12 @@ Le dossier `apercu/` n'est pas à installer : c'est l'aperçu statique des gabar
 __THEME__.info.yml          régions : header, hero, highlighted, content, footer
 __THEME__.libraries.yml     global, bootstrap, page-<profil>, un comportement JS par bibliothèque
 __THEME__.theme             variables communes (site_*), profil, suggestion page--<profil>
-scss/bootstrap.scss         variables Bootstrap de la charte (seul fichier compilé)
-css/bootstrap.css           compilé, jamais modifié à la main
-css/base, css/layout, css/pages   CSS écrit à la main, variables --__PREFIX__-*
+scss/_variables.scss        palette et réglages Bootstrap (seules valeurs de couleur)
+scss/_outils.scss           socle importé par chaque fichier SCSS (variables et mixins Bootstrap)
+scss/bootstrap.scss         Bootstrap, thèmes de section (data-bs-theme), variantes
+scss/base, layout, pages    sources SCSS des styles communs
+css/                        CSS généré par le build, jamais modifié à la main
+components/<c>/<c>.scss     source du style de chaque composant (CSS généré à côté)
 js/                         Drupal.behaviors + once, un fichier par comportement
 fonts/, images/             polices et images hébergées avec le thème
 components/                 composants SDC

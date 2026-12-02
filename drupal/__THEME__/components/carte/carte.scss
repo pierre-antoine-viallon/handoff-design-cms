@@ -1,4 +1,6 @@
-.carte { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 24px; background: #FFFFFF; border: 1px solid var(--bs-border-color); border-radius: var(--bs-border-radius-lg); }
+@import "../../scss/outils";
+
+.carte { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 24px; background: var(--__PREFIX__-surface); color: var(--bs-body-color); border: 1px solid var(--bs-border-color); border-radius: var(--bs-border-radius-lg); }
 .carte__titre { margin: 0; font-size: 1.125rem; }
 .carte__titre a { color: inherit; text-decoration: none; }
 /* Toute la carte est cliquable, le lien reste le seul élément focalisable. */
@@ -6,5 +8,4 @@
 .carte:has(a:focus-visible) { outline: 3px solid var(--__PREFIX__-focus); outline-offset: 2px; }
 .carte__texte { margin: 0; color: var(--bs-secondary-color); }
 .carte__pied { margin-top: auto; padding-top: 8px; position: relative; z-index: 1; }
-.carte--mise-en-avant { background: var(--__PREFIX__-principale); border-color: transparent; color: #FFFFFF; }
-.carte--mise-en-avant .carte__texte { color: rgba(255, 255, 255, .85); }
+.carte--mise-en-avant { border-color: transparent; }

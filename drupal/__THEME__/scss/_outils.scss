@@ -1,0 +1,10 @@
+// Socle commun à tous les fichiers SCSS du thème, sans sortie CSS :
+// palette et réglages (_variables), puis fonctions, variables, maps et
+// mixins de Bootstrap (media-breakpoint-up/down, button-variant…).
+// Chaque fichier SCSS du thème commence par @import "<chemin>/outils".
+@import "bootstrap/scss/functions";
+@import "variables";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";

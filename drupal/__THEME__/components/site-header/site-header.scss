@@ -1,4 +1,6 @@
-.site-header { background: #FFFFFF; border-bottom: 1px solid var(--bs-border-color); }
+@import "../../scss/outils";
+
+.site-header { border-bottom: 1px solid var(--bs-border-color); }
 .site-header__ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; min-height: 72px; }
 .site-header__logo { display: inline-flex; margin-right: auto; }
 .site-header__bascule { border: 1px solid var(--bs-border-color); }
@@ -7,7 +9,7 @@
 .site-header__nav a { display: block; padding: 10px 0; color: var(--bs-body-color); font-weight: 600; text-decoration: none; }
 .site-header__nav a[aria-current="page"] { color: var(--__PREFIX__-secondaire); }
 .site-header__actions { display: flex; gap: 8px; }
-@media (min-width: 768px) {
+@include media-breakpoint-up(md) {
   .site-header__logo { margin-right: 0; }
   .site-header__nav { flex-basis: auto; margin-right: auto; }
   .site-header__nav ul { flex-direction: row; gap: 24px; padding: 0; }

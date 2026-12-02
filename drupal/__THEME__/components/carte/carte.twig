@@ -5,7 +5,8 @@
  */
 #}
 {% set contenu_pied %}{% block pied %}{% endblock %}{% endset %}
-<article{{ attributes.addClass('carte', 'carte--' ~ variant|default('standard')) }}>
+{# Variante mise en avant : thème « sombre » sur la carte, sans couleur codée. #}
+<article{{ attributes.addClass('carte', 'carte--' ~ variant|default('standard')).setAttribute('data-bs-theme', variant == 'mise-en-avant' ? 'sombre' : null) }}>
   <h3 class="carte__titre">
     {% if url %}<a href="{{ url }}">{{ titre }}</a>{% else %}{{ titre }}{% endif %}
   </h3>

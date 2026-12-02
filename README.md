@@ -21,6 +21,10 @@ Méthode complète : skill Claude `hand-off-theme`.
 3. `npm run init` : renomme le thème de départ `drupal/__THEME__` en `drupal/<machine>` et remplace les marqueurs. Une seule fois.
 4. `npm run build:drupal` : compile Bootstrap aux couleurs de la charte et rend l'aperçu dans `drupal/apercu/` (sommaire dans `index.html`).
 
+## Styles : SCSS seulement
+
+Les sources de style sont en SCSS : `scss/` (palette, socle, Bootstrap, thèmes, base, mise en page, pages) et `components/<c>/<c>.scss`. `npm run build:drupal` les compile toutes ; les fichiers `.css` sont générés et ne se modifient pas à la main. Les couleurs passent par des thèmes de section (`data-bs-theme`) : un composant prend seul les couleurs de la section qui le contient.
+
 ## Contrôler
 
 Lancer d'abord le serveur de test dans un terminal à part : `npm run serveur` (http://127.0.0.1:8765/drupal/apercu/).

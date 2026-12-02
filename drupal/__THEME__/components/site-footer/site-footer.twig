@@ -4,7 +4,7 @@
  * Pied de page.
  */
 #}
-<footer{{ attributes.addClass('site-footer', 'fond-sombre') }}>
+<footer{{ attributes.addClass('site-footer').setAttribute('data-bs-theme', 'sombre') }}>
   <div class="conteneur site-footer__ligne">
     <div class="site-footer__coordonnees">
       <p class="site-footer__nom">{{ footer.nom }}</p>
